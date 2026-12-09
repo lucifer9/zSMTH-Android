@@ -90,12 +90,7 @@ public class SMTHApplication extends Application {
     Fresco.initialize(context, config);
     // FLog.setMinimumLoggingLevel(FLog.VERBOSE);
 
-    boolean bNightMode = Settings.getInstance().isNightMode();
-    if (bNightMode) {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-    } else {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-    }
+    AppCompatDelegate.setDefaultNightMode(Settings.getInstance().getAppCompatNightMode());
   }
 
   public static Context getAppContext() {

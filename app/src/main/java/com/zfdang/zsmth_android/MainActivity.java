@@ -106,18 +106,6 @@ public class MainActivity extends SMTHBaseActivity
   private static final int notificationID = 273;
 
   @Override protected void onCreate(Bundle savedInstanceState) {
-    // 设置主题模式
-    boolean bNightMode = Settings.getInstance().isNightMode();
-    boolean bFollowSystemTheme = Settings.getInstance().isFollowSystemTheme();
-    
-    if (bFollowSystemTheme) {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-    } else if (bNightMode) {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-    } else {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-    }
-    
     super.onCreate(savedInstanceState);
     getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
       @Override public void handleOnBackPressed() { handleBackAction(); }
@@ -737,16 +725,7 @@ public class MainActivity extends SMTHBaseActivity
   }
 
   public void setApplicationNightMode() {
-    boolean bNightMode = Settings.getInstance().isNightMode();
-    boolean bFollowSystemTheme = Settings.getInstance().isFollowSystemTheme();
-    
-    if (bFollowSystemTheme) {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-    } else if (bNightMode) {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-    } else {
-      AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-    }
+    AppCompatDelegate.setDefaultNightMode(Settings.getInstance().getAppCompatNightMode());
 
     Activity activity = this;
     Intent intent = new Intent(activity.getApplicationContext(), MainActivity.class);

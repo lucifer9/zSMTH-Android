@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.util.Log;
+import androidx.appcompat.app.AppCompatDelegate;
 import com.zfdang.SMTHApplication;
 import com.zfdang.devicemodeltomarketingname.DeviceMarketingName;
 
@@ -292,6 +293,13 @@ public class Settings {
       mEditor.putBoolean(FOLLOW_SYSTEM_THEME, this.bFollowSystemTheme);
       mEditor.commit();
     }
+  }
+
+  public int getAppCompatNightMode() {
+    if (bFollowSystemTheme) {
+      return AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+    }
+    return bNightMode ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
   }
 
   private static final String LAST_LAUNCH_VERSION = "LAST_LAUNCH_VERSION";
